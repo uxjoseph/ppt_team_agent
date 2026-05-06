@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wanted Design System — Layout Sample</title>
+<style>
+  :root {
+    --bg: #ECECEC;
+    --card: #FFFFFF;
+    --ink-900: #1A1A1A;
+    --ink-700: #4A4A4A;
+    --ink-500: #8A8A8A;
+    --line: #E5E5E5;
+    --line-strong: #C8C8C8;
+    --accent: #E1DBFA;
+    --accent-border: #8B7BD8;
+    --chip-bg: #F3F3F3;
+    --chip-bg-active: #1A1A1A;
+    --chip-fg-active: #FFFFFF;
+    --radius-card: 16px;
+    --radius-sm: 6px;
+    --shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+                 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink-900);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+
+  .page-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .page-header p {
+    font-size: 13px;
+    color: var(--ink-700);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .card h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .card .desc {
+    font-size: 12px;
+    color: var(--ink-700);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Property row */
+  .prop-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .prop-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-900);
+    background: var(--chip-bg);
+    padding: 3px 6px;
+    border-radius: 4px;
+  }
+  .chip {
+    font-size: 11px;
+    color: var(--ink-700);
+    background: var(--chip-bg);
+    padding: 3px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all .15s ease;
+  }
+  .chip.active {
+    background: var(--chip-bg-active);
+    color: var(--chip-fg-active);
+  }
+
+  /* Mobile mockup */
+  .mockup-frame {
+    background: #F7F7F7;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  .phone {
+    width: 100%;
+    aspect-ratio: 9 / 19.5;
+    background: var(--accent);
+    border: 1.5px dashed var(--accent-border);
+    border-radius: 28px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 22px 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-900);
+  }
+  .status-bar .icons { display: flex; gap: 4px; align-items: center; }
+  .status-bar .icons svg { width: 14px; height: 14px; }
+  .home-bar {
+    display: flex;
+    justify-content: center;
+    padding: 0 0 8px;
+  }
+  .home-bar .bar {
+    width: 36%;
+    height: 4px;
+    background: var(--ink-900);
+    border-radius: 2px;
+  }
+
+  /* Divider examples */
+  .divider-stage {
+    background: #F7F7F7;
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .divider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .divider-block {
+    background: #FFFFFF;
+    border-radius: 8px;
+    height: 32px;
+    width: 100%;
+  }
+  .divider {
+    width: 100%;
+    background: var(--line);
+  }
+  .divider.normal { height: 1px; }
+  .divider.thick { height: 4px; background: var(--line-strong); }
+
+  .vertical-stage {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    background: #FFFFFF;
+    border: 1px dashed var(--accent-border);
+    border-radius: 8px;
+    height: 56px;
+    overflow: hidden;
+  }
+  .vertical-stage .pane {
+    flex: 1;
+    background: rgba(225, 219, 250, 0.4);
+  }
+  .v-divider {
+    width: 1px;
+    background: var(--line-strong);
+  }
+
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1>Layout</h1>
+      <p>화면을 구성하는 데 필요한 기본 요소들의 모음입니다. 이를 통해 효과적인 레이아웃을 만들 수 있습니다.</p>
+    </header>
+
+    <section class="grid">
+      <!-- Essential card -->
+      <article class="card" aria-label="Essential">
+        <div>
+          <h2>Essential</h2>
+          <p class="desc">오브제이스를 사용하지 않고<br />Status Bar와 Home Bar를 표시할 때 사용합니다.</p>
+        </div>
+
+        <div class="mockup-frame">
+          <div class="prop-row">
+            <span class="prop-label">platform =</span>
+            <span class="chip active">ios</span>
+            <span class="chip">android</span>
+          </div>
+
+          <div class="phone" data-platform="ios">
+            <div class="status-bar">
+              <span>9:41</span>
+              <div class="icons">
+                <!-- signal -->
+                <svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="10" width="2" height="3" rx="0.5"/><rect x="5" y="7" width="2" height="6" rx="0.5"/><rect x="9" y="4" width="2" height="9" rx="0.5"/><rect x="13" y="1" width="2" height="12" rx="0.5"/></svg>
+                <!-- wifi -->
+                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 13.5a1 1 0 100-2 1 1 0 000 2zM8 10a3.5 3.5 0 012.47 1.03l1.06-1.06a5 5 0 00-7.06 0l1.06 1.06A3.5 3.5 0 018 10zm0-3a6.5 6.5 0 014.6 1.9l1.06-1.06a8 8 0 00-11.32 0l1.06 1.06A6.5 6.5 0 018 7z"/></svg>
+                <!-- battery -->
+                <svg viewBox="0 0 24 16" fill="none" stroke="currentColor"><rect x="1" y="2" width="20" height="12" rx="2"/><rect x="3" y="4" width="14" height="8" fill="currentColor"/><rect x="22" y="6" width="1.5" height="4" rx="0.5" fill="currentColor"/></svg>
+              </div>
+            </div>
+            <div class="home-bar"><span class="bar"></span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Divider card -->
+      <article class="card" aria-label="Divider">
+        <div>
+          <h2>Divider</h2>
+          <p class="desc">디자인 요소와 정보를 구분하는 데 사용됩니다.<br />이를 통해 각 요소의 디자인 가독성이 향상됩니다.</p>
+        </div>
+
+        <div class="divider-stage">
+          <div class="prop-row">
+            <span class="prop-label">variant =</span>
+            <span class="chip active">normal</span>
+            <span class="chip">thick</span>
+          </div>
+          <div class="divider-row">
+            <div class="divider-block"></div>
+            <div class="divider normal"></div>
+            <div class="divider-block"></div>
+          </div>
+
+          <div class="prop-row">
+            <span class="prop-label">vertical =</span>
+            <span class="chip active">false</span>
+            <span class="chip">true</span>
+          </div>
+          <div class="divider-row">
+            <div class="divider-block"></div>
+            <div class="divider normal"></div>
+            <div class="divider-block"></div>
+          </div>
+        </div>
+
+        <div class="vertical-stage" aria-label="vertical=true preview">
+          <div class="pane"></div>
+          <div class="v-divider"></div>
+          <div class="pane"></div>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll('.prop-row').forEach((row) => {
+      row.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        row.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
